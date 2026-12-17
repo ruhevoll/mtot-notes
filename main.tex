@@ -1,0 +1,562 @@
+\documentclass[11pt]{report}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margins=0.5in]{geometry}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\title{Lecture Notes in Measure Theory and Optimal Transport}
+\author{Jacob White}
+\date{\today}
+
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\part{Preliminaries}
+\chapter{Set Theory}
+\section{Set Basics}
+We recall the following notions from set theory. You will want to know all of this by heart. The presentation here is not so formal. 
+
+\begin{definition}[Sets]
+  A \textbf{\textit{set}} is a collection of objects.\footnote{There perhaps is a lot of argument about what this definition should be precisely (and a lot of argument about whether or not there is even an argument), but you shouldn't worry about it. } We typically denote sets with capital letters, perhaps in different fonts. E.g., $A, B, C$, $\mathcal{A}, \mathcal{B}, \mathcal{C}$, $\mathfrak{A}, \mathfrak{B}, \mathfrak{C}$, $\mathsf{A}, \mathsf{B}, \mathsf{C}$, $\Sigma, \Gamma, \Lambda$, etc. 
+  
+  We denote the membership of an object $x$ in a set $A$ by the notation $x \in A$ (read: $x$ is in $A$; $x$ is an element of $A$).
+  
+  If $A$ and $B$ are two sets, we write $A \subseteq B$ (read: $A$ is a subset of $B$) if every object $x \in A$ is also an element of $B$. In shorthand notation: $$A \subseteq B \iff (x \in A \implies x \in B).$$ (Read: $A$ is a subset of $B$ if and only if for every element, $x$, of $A$, we must have $x$ is also contained in $B$). The $\iff$ symbol indicates the two criterion are equivalent. 
+  
+  Sets may be written in the list notation $A = \{x_1, x_2, \dots\}$ or in the "set-builder" notation, which describes a set as containing objects satisfying a certain condition. For instance, if $\mathbb{N} = \{1, 2, 3, \dots\}$ denotes the set of all \textbf{\textit{natural numbers}}, we may speak about the set $E$ of even numbers using the following "set-builder" notation: 
+  
+  $$E = \{n \in \mathbb{N} : n \ \text{ is divisible by 2 }\}$$
+  (Read: $E$ is the set of natural numbers $n$ such that $n$ is divisible by 2 (the : is read "such that")). 
+\end{definition}
+
+\begin{definition}[Important Sets]
+  The following are very important sets that you should memorize:
+  \begin{itemize}
+    \item $\emptyset$, the empty set. Nothing is in this set.
+    \item $\mathbb{N} = \{1, 2, 3, \dots\}$, the set of natural numbers, one may write $\mathbb{N}_0 = \{0, 1, 2, 3, \dots\} = \{0\} \cup \mathbb{N}$ for the set of natural numbers, including 0;
+    \item $\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2, \dots\}$, the set of integers;
+    \item $\mathbb{Q} = \{m/n : m, n \in \mathbb{Z}, n \neq 0\}$, the set of rational numbers;
+    \item $\mathbb{R}$, the set of real numbers (containing rational and irrational numbers, such as $\pi$, $e$);
+    \item $\mathbb{C} = \{x + iy : x, y \in \mathbb{R}, i = \sqrt{-1}\}$, the set of complex numbers;
+    \item If $A$ is any set, $2^A$ (the \textbf{\textit{power set of A}}) is the collection of all subsets of $A$. For example, if $A = \{1, 2, 3\}$, then $$2^A = \{\emptyset, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\}.$$ \textbf{This is a very important set, and lots of important constructions are simply subsets of the power set which satisfy certain properties}. 
+    \item If $A$ and $B$ are sets, we have the \textbf{\textit{union}}, \textbf{\textit{intersection}}, and \textbf{\textit{set subtraction}} operators: \begin{align*} A \cup B &= \{x : x \in A \ or \ x \in B\} \\ A \cap B &= \{x : x \in A \ and \ x \in B\} \\ A \backslash B &= \{x : x \in A \ and \ x \notin B\}\end{align*} where the symbol $\notin$ is read "not in" to indicate a certain object is \textit{not} an element of a particular set. 
+    \item A \textbf{finite set} is one that you can write down all of its elements in a finite amount of time. (e.g., $A = \{1, 2, 3\}$). A \textbf{countable} set is one that you can count elements from one to the next (we will make this more formal below). The canonical example of a countable set is the natural numbers $\mathbb{N}$. Turns out that $\mathbb{Z}$ and $\mathbb{Q}$ are also countable. You can think about counting integers from one to the next in the following pattern: $$0 \to 1 \to -1 \to 2 \to -2 \to 3 \to -3 \to \cdots.$$ Eventually, given any integer, counting in this way will hit it. The same is true for $\mathbb{Q}$, you count it by drawing zig-zags in a smart enough pattern. You \textbf{\textit{cannot}} do such a thing for the real numbers $\mathbb{R}$; the real numbers is an example of an \textbf{\textit{uncountable}} set. Knowing when a set is finite, countable, or uncountable matters a lot for theoretical and practical reasons. 
+  \end{itemize}
+\end{definition}
+
+\begin{example}
+Let $A = \{1, 2, 3\}$ and $B = \{3, 4\}$. Then $$A \cup B = \{1, 2, 3, 4\}, \qquad A \cap B = \{3\}, \qquad A \backslash B = \{1, 2\}, \qquad B \backslash A = \{4\}.$$ Notice that 3 only gets listed once in the union. A set only cares about whether an object is in it, and writing the object down twice doesn't change anything. Also notice that $A \backslash B \neq B \backslash A$, so the order matters for set subtraction.
+\end{example}
+
+\begin{example}
+Be careful with $\in$ and $\subseteq$. If $A = \{1, 2, 3\}$, then $1 \in A$ and $\{1\} \subseteq A$, but $\{1\} \notin A$, since the elements of $A$ are numbers and $\{1\}$ is a set. However, $\{1\} \in 2^A$, since the elements of $2^A$ are the subsets of $A$. Also, $\emptyset \subseteq A$ for any set $A$ whatsoever (there is nothing in $\emptyset$, so there is nothing to check).
+\end{example}
+
+Two sets $A$ and $B$ are \textbf{\textit{equal}} if they have exactly the same elements. I.e., $$A = B \iff (A \subseteq B \ \text{ and } \ B \subseteq A).$$ If you are asked to prove that two sets are equal, this is how you do it most of the time: take an $x \in A$ and show it is in $B$, then take an $x \in B$ and show it is in $A$.
+
+\begin{definition}[Complements and Disjoint Sets]
+Usually all of our sets are subsets of one big set $X$ (e.g., $X = \mathbb{R}$). If $A \subseteq X$, the \textbf{\textit{complement}} of $A$ is everything in $X$ which is not in $A$: $$A^c = X \backslash A = \{x \in X : x \notin A\}.$$ The notation $A^c$ doesn't tell you what $X$ is, so you need to know it from context.
+
+Two sets $A$ and $B$ are \textbf{\textit{disjoint}} if $A \cap B = \emptyset$. A collection of sets is \textbf{\textit{pairwise disjoint}} if any two different sets in the collection are disjoint.
+\end{definition}
+
+\begin{example}
+If $X = \mathbb{R}$ and $A = [0, 1)$, then $A^c = (-\infty, 0) \cup [1, \infty)$. The intervals $$\dots, [-2, -1), [-1, 0), [0, 1), [1, 2), \dots$$ are pairwise disjoint, and their union is all of $\mathbb{R}$. If we had used the closed intervals $[0, 1], [1, 2], \dots$ they would not be pairwise disjoint, since $[0, 1] \cap [1, 2] = \{1\}$.
+\end{example}
+
+\section{More Operations on Sets}
+We can speak about \textbf{\textit{arbitrary collections}} of sets $\{A_{\alpha}\}_{\alpha \in I}$, where $I$ is a finite, countable, or uncountable \textbf{\textit{indexing set}}. Some examples: 
+$$\{A_\alpha\}_{\alpha \in \{1, 2, 3\}} = \{A_1, A_2, A_3\}$$
+$$\{A_\alpha\}_{\alpha \in \mathbb{N}} = \{A_1, A_2, A_3, A_4, \dots\}$$
+$$\{A_\alpha\}_{\alpha \in \mathbb{R}}.$$ The last collection of sets here has an uncountable indexing set, so we can't write down its elements in a neat collection, but believe me it has a lot of 'em. 
+
+\begin{definition}[Arbitrary Unions and Intersections]
+If $\{A_\alpha\}_{\alpha \in I}$ is an arbitrary collection of sets, we have the \textbf{\textit{intersection}} and \textbf{\textit{union}} of the entire collection defined by $$\bigcap_{\alpha \in I} A_\alpha = \{x : x \in A_\alpha \ for \ all \ \alpha \in I\}, \qquad \bigcup_{\alpha \in I} A_\alpha = \{x : x \in A_\alpha \ for \ some \ \alpha \in I\}.$$
+We use the words "for all" and "for some"  a lot, and in fact we can abbreviate those terms by $\forall$ and $\exists$ (we call these \textbf{\textit{quantifiers}}).
+
+\footnote{Speaking of quant - you know what would make for an interesting Fermi problem for a quant interview? Estimate how much money the U.S. economy has lost as a result of broken concentration from a menace repeatedly kicking the back of your plane seat while you're trying to write lecture notes. Round to the nearest half-nickel. We shall consider using optimal transport to answer this question in a proprietary strategy session on the first Tuesday after the groundhog sees its shadow coinciding with Saturn being in retrograde, whatever that means.} We can re-write the above definitions of intersection and union as follows: $$\bigcap_{\alpha \in I} A_\alpha = \{x : \forall \alpha \in I, x \in A_\alpha\}, \qquad \bigcup_{\alpha \in I} A_\alpha = \{x : \exists \alpha \in I \text{ such that } x \in A_\alpha\}.$$  
+\end{definition}
+\begin{example}[Examples of Arbitrary Unions and Intersections]\label{ex:label} ~
+  \begin{itemize}
+    \item Consider the collection $\{A_i\}_{i \in \mathbb{N}}$ where we let $A_i = \{i\}.$ (I.e., the $i$th set, for $i = 1, 2, 3, \dots$, is just the set containing the single number $i$). Then we have $$\bigcap_{i \in \mathbb{N}} A_i = \{1\} \cap \{2\} \cap \cdots = \emptyset, \qquad \bigcup_{i \in \mathbb{N}} A_i = \{1\} \cup \{2\} \cup \cdots = \mathbb{N}.$$
+    \item Notice that if $A \subseteq B$, then $A \cap B = A$ and $A \cup B = B$. Therefore, if $\{A_i\}_{i \in \mathbb{N}}$ is a countable sequence of sets,  then $$A_1 \subseteq A_2 \subseteq A_3 \subseteq \cdots \implies \bigcap_{i \in \mathbb{N}} A_i = A_1$$ (i.e., the sequence $\{A_i\}_{i \in \mathbb{N}}$ is \textbf{\textit{increasing}}, so the intersection of all sets in the sequence is just the "smallest" set, being the one we started with) and $$A_1 \supseteq A_2 \supseteq A_3 \supseteq \cdots\implies \bigcup_{i \in \mathbb{N}} A_i = A_1$$ (i.e., the sequence $\{A_i\}_{i \in \mathbb{N}}$ is \textbf{\textit{decreasing}}, so the union of all sets in the sequence is the "biggest" set, being the one we started with).  
+    \item Let's do an example of an uncountable collection. Let $\{A_\alpha\}_{\alpha > 0}$ be defined as: $$A_\alpha = [0, \alpha),$$ the half-open interval containing 0 and excluding $\alpha$. Then $$\bigcap_{\alpha > 0} A_\alpha = \{0\}, \qquad \bigcup_{\alpha > 0} A_\alpha = [0, \infty).$$ 
+  \end{itemize}
+\end{example}
+
+\begin{example}\label{ex:intervals}
+Here are two more that you should work out yourself before reading the answer: $$\bigcup_{n \in \mathbb{N}} \left[0, 1 - \frac{1}{n}\right] = [0, 1), \qquad \bigcap_{n \in \mathbb{N}} \left(-\frac{1}{n}, \frac{1}{n}\right) = \{0\}.$$ For the first one, if $0 \leq x < 1$ then $x \leq 1 - 1/n$ once $n$ is big enough, so $x$ is in the union. But 1 is not in any of the sets, so it is not in the union. For the second one, 0 is in every single interval, and if $x \neq 0$ then $1/n < |x|$ for $n$ big enough, so $x$ gets kicked out eventually.
+\end{example}
+
+\begin{theorem}[De Morgan's Laws]
+Let $\{A_\alpha\}_{\alpha \in I}$ be an arbitrary collection of subsets of $X$. Then $$\left(\bigcup_{\alpha \in I} A_\alpha\right)^c = \bigcap_{\alpha \in I} A_\alpha^c, \qquad \left(\bigcap_{\alpha \in I} A_\alpha\right)^c = \bigcup_{\alpha \in I} A_\alpha^c.$$
+\end{theorem}
+\begin{proof}
+For the first one, $x$ is not in the union if and only if there is no $\alpha$ with $x \in A_\alpha$, which is the same as saying $x \notin A_\alpha$ for all $\alpha \in I$. That is exactly what it means to be in $\bigcap_{\alpha \in I} A_\alpha^c$. The second one is the same idea.
+\end{proof}
+
+\begin{example}
+Let $X = \{1, 2, 3, 4, 5\}$, $A = \{1, 2\}$, $B = \{2, 3\}$. Then $(A \cup B)^c = \{1, 2, 3\}^c = \{4, 5\}$, and $A^c \cap B^c = \{3, 4, 5\} \cap \{1, 4, 5\} = \{4, 5\}$.
+\end{example}
+
+The next trick is used all the time in measure theory. Suppose we have some sets $A_1, A_2, A_3, \dots$ which might overlap, and we want to write their union as a union of pairwise disjoint sets. Let $$B_1 = A_1, \qquad B_n = A_n \backslash (A_1 \cup \cdots \cup A_{n-1}) \ \text{ for } n \geq 2.$$ (I.e., $B_n$ is whatever is new in $A_n$ that we haven't seen yet). Then the sets $B_n$ are pairwise disjoint, and $\bigcup_{n \in \mathbb{N}} B_n = \bigcup_{n \in \mathbb{N}} A_n$. For example, if $A_n = [0, n)$, then $B_n = [n-1, n)$.
+
+\begin{definition}[Cartesian Product]
+If $A$ and $B$ are sets, their \textbf{\textit{Cartesian product}} is the set of all ordered pairs $$A \times B = \{(a, b) : a \in A, b \in B\}.$$ We can do this with more than two sets as well, and we write $A^n = A \times A \times \cdots \times A$ ($n$ times).
+\end{definition}
+
+\begin{example} ~
+  \begin{itemize}
+    \item If $A = \{1, 2\}$ and $B = \{5, 6, 7\}$, then $$A \times B = \{(1, 5), (1, 6), (1, 7), (2, 5), (2, 6), (2, 7)\}.$$ There are $2 \cdot 3 = 6$ elements.
+    \item $\mathbb{R} \times \mathbb{R} = \mathbb{R}^2$ is the plane, and $[0, 1] \times [0, 1]$ is the unit square sitting inside of it.
+  \end{itemize}
+\end{example}
+Products are going to matter a lot in optimal transport. If we have stuff in $X$ that we want to move to $Y$, then a pair $(x, y) \in X \times Y$ is how we keep track of something at $x$ being sent to $y$.
+
+\section{Functions}
+\begin{definition}
+A \textbf{\textit{function}} $f$ with \textbf{domain} $\mathrm{dom}(f)$ and \textbf{codomain} $\mathrm{cod}(f)$ is a rule which assigns every object in the domain ($x \in \mathrm{dom}(f)$) to one, and only one, object in the codomain $(f(x) \in \mathrm{cod}(f))$. The value $f(x)$ is called the \textbf{\textit{mapping}} of $x$ under $f$. The \textbf{\textit{range}} of $f$, $\mathrm{rng}(f)$ (also called the \textbf{\textit{image}}), is the collection of all elements in the codomain that are mapped to by $f$. I.e., $$\mathrm{rng}(f) = \{y \in \mathrm{cod}(f) : \exists x \in \mathrm{dom}(f), f(x) = y\}.$$ Note that $\mathrm{rng}(f) \subseteq \mathrm{cod}(f)$. 
+  \begin{itemize}
+    \item If $\mathrm{rng}(f) = \mathrm{cod}(f)$, then $f$ is called \textbf{\textit{surjective}} (also called an \textbf{\textit{epimorphism}}). 
+  \end{itemize}
+If $y \in \mathrm{cod}(f)$, the \textbf{\textit{pre-image}} of $y$ is the collection of all elements of $\mathrm{dom}(f)$ that are mapped to $y$ under $f$. It is denoted by $f^{-1}(y)$: $$f^{-1}(y) = \{x \in \mathrm{dom}(f) : f(x) = y\}.$$ If $A \subseteq \mathrm{cod}(f)$ is a subset of the codomain of $f$, we may also speak about its pre-image under $f$: $$f^{-1}[A] = \{x \in \mathrm{dom}(f) : f(x) \in A\}.$$
+  \begin{itemize}
+    \item If for a function $f: \mathrm{dom}(f) \to \mathrm{cod}(f)$, the pre-image $f^{-1}(y)$ of \textit{any} $y \in \mathrm{cod}(f)$ is either empty or contains only a single element, then $f$ is called \textbf{\textit{injective}} or \textbf{\textit{one-to-one}} or a \textbf{\textit{monomorphism}}. 
+    \item If $f : \mathrm{dom}(f) \to \mathrm{cod}(f)$ is both injective and surjective, then $f$ is called a \textbf{\textit{bijection}}. 
+  \end{itemize}
+\end{definition}
+We write $f : A \to B$ to say that $f$ is a function with domain $A$ and codomain $B$.
+
+\begin{example}
+Let $f : \mathbb{R} \to \mathbb{R}$ be $f(x) = x^2$. Then $\mathrm{rng}(f) = [0, \infty)$, so $f$ is not surjective (nothing gets mapped to $-1$, i.e., $f^{-1}(-1) = \emptyset$). It is not injective either, because $f^{-1}(4) = \{-2, 2\}$ has two elements. An example of the pre-image of a set is $f^{-1}[[0, 4]] = [-2, 2]$.
+
+If we instead take $f : [0, \infty) \to [0, \infty)$ with the same formula $f(x) = x^2$, then $f$ is a bijection. So the domain and the codomain are part of the function, and you can't just look at the formula.
+\end{example}
+
+\begin{definition}[Composition and Inverse]
+If $f : A \to B$ and $g : B \to C$, their \textbf{\textit{composition}} is the function $g \circ f : A \to C$ given by $(g \circ f)(x) = g(f(x))$ (do $f$ first, then $g$).
+
+If $f : A \to B$ is a bijection, then every $y \in B$ has exactly one $x \in A$ with $f(x) = y$. The function which sends $y$ back to this $x$ is called the \textbf{\textit{inverse}} of $f$, and is denoted $f^{-1} : B \to A$.
+\end{definition}
+Unfortunately, we use the symbol $f^{-1}$ for both the pre-image and the inverse. The pre-image $f^{-1}[A]$ always makes sense, even when $f$ doesn't have an inverse.
+
+\begin{example}
+If $f(x) = x + 1$ and $g(x) = x^2$ (both from $\mathbb{R}$ to $\mathbb{R}$), then $(g \circ f)(x) = (x+1)^2$ and $(f \circ g)(x) = x^2 + 1$. These are different functions, so the order matters. The inverse of $f$ is $f^{-1}(y) = y - 1$.
+\end{example}
+
+We can also push sets forward. If $f : X \to Y$ and $A \subseteq X$, the \textbf{\textit{image}} of $A$ under $f$ is $$f[A] = \{f(x) : x \in A\}.$$ Pre-images get along with all of the set operations, and images do not.
+
+\begin{theorem}
+Let $f : X \to Y$, let $\{A_\alpha\}_{\alpha \in I}$ be a collection of subsets of $Y$, and let $A \subseteq Y$. Then $$f^{-1}\left[\bigcup_{\alpha \in I} A_\alpha\right] = \bigcup_{\alpha \in I} f^{-1}[A_\alpha], \qquad f^{-1}\left[\bigcap_{\alpha \in I} A_\alpha\right] = \bigcap_{\alpha \in I} f^{-1}[A_\alpha], \qquad f^{-1}[A^c] = (f^{-1}[A])^c.$$
+\end{theorem}
+
+\begin{example}
+To see that images are not so nice, let $f(x) = x^2$ on $\mathbb{R}$, $A = [-1, 0]$ and $B = [0, 1]$. Then $A \cap B = \{0\}$, so $f[A \cap B] = \{0\}$. But $f[A] = f[B] = [0, 1]$, so $f[A] \cap f[B] = [0, 1]$.
+\end{example}
+This is why the definition of a measurable function (and of a continuous function, see below) uses pre-images.
+
+\begin{definition}[Indicator Function]
+If $A \subseteq X$, the \textbf{\textit{indicator function}} of $A$ is the function $\mathbf{1}_A : X \to \mathbb{R}$ given by $$\mathbf{1}_A(x) = \begin{cases} 1 & \text{if } x \in A \\ 0 & \text{if } x \notin A. \end{cases}$$
+\end{definition}
+\begin{example}
+$\mathbf{1}_{[0, 1]}(1/2) = 1$ and $\mathbf{1}_{[0, 1]}(3) = 0$. You can check that $\mathbf{1}_{A \cap B} = \mathbf{1}_A \mathbf{1}_B$ and $\mathbf{1}_{A^c} = 1 - \mathbf{1}_A$. 
+\end{example}
+
+\section{Countable and Uncountable Sets}
+
+\begin{definition}[Countability]
+A set $A$ is \textbf{\textit{countable}} if there exists a bijection $f: \mathbb{N} \to A$. 
+\end{definition}
+If you take this definition literally, a finite set is not countable. It is annoying to say "finite or countable" every time, so from now on we will let countable sets be finite too, and say \textbf{\textit{countably infinite}} if we really mean that there is a bijection with $\mathbb{N}$.
+
+\begin{example} ~
+  \begin{itemize}
+    \item The set $E$ of even natural numbers is countable, using $f(n) = 2n$. So there are "as many" even numbers as there are natural numbers, even though $E$ is missing half of them.
+    \item $\mathbb{Z}$ is countable. The pattern $0 \to 1 \to -1 \to 2 \to -2 \to \cdots$ from before is the bijection $$f(n) = \begin{cases} n/2 & \text{if } n \text{ is even} \\ -(n-1)/2 & \text{if } n \text{ is odd.} \end{cases}$$ Plug in $n = 1, 2, 3, 4, 5$ and you get $0, 1, -1, 2, -2$.
+  \end{itemize}
+\end{example}
+
+\begin{theorem}\label{thm:countable} ~
+  \begin{itemize}
+    \item Any subset of a countable set is countable.
+    \item If $A$ and $B$ are countable, then $A \times B$ is countable.
+    \item If $A_1, A_2, A_3, \dots$ are all countable, then $\bigcup_{n \in \mathbb{N}} A_n$ is countable. (Read: a countable union of countable sets is countable).
+  \end{itemize}
+\end{theorem}
+For the last one, put the elements of $A_1$ in the first row of a grid, the elements of $A_2$ in the second row, and so on. Then count the grid along the diagonals, skipping anything that you already counted. These are the zig-zags we mentioned earlier. 
+
+\begin{example}
+For each $n \in \mathbb{N}$, the set $A_n = \{m/n : m \in \mathbb{Z}\}$ of fractions with denominator $n$ is countable. Since $\mathbb{Q} = \bigcup_{n \in \mathbb{N}} A_n$, we get that $\mathbb{Q}$ is countable.
+\end{example}
+
+\begin{theorem}
+$\mathbb{R}$ is uncountable.
+\end{theorem}
+\begin{proof}
+It is enough to show that $[0, 1)$ is uncountable. Suppose it was countable. Then we can list all of its elements $x_1, x_2, x_3, \dots$ and write out their decimal expansions. Now make a new number $y = 0.d_1 d_2 d_3 \dots$ like this: if the $n$th digit of $x_n$ is 5, let $d_n = 6$, and otherwise let $d_n = 5$. Then $y \in [0, 1)$, but $y \neq x_n$ for every $n$, because they have a different $n$th digit. (Some numbers have two decimal expansions, like $0.5 = 0.4999\dots$, but those end in all 0s or all 9s, and $y$ has only 5s and 6s). So $y$ was not on the list, but the list was supposed to have everything.
+\end{proof}
+
+\section{Equivalence Relations}
+Sometimes we want to treat two different objects as if they were the same. 
+\begin{definition}
+An \textbf{\textit{equivalence relation}} on a set $X$ is a relation $\sim$ such that for all $x, y, z \in X$:
+  \begin{itemize}
+    \item $x \sim x$ (\textbf{\textit{reflexive}});
+    \item if $x \sim y$, then $y \sim x$ (\textbf{\textit{symmetric}});
+    \item if $x \sim y$ and $y \sim z$, then $x \sim z$ (\textbf{\textit{transitive}}).
+  \end{itemize}
+The \textbf{\textit{equivalence class}} of $x$ is everything that is equivalent to it: $[x] = \{y \in X : y \sim x\}$. 
+\end{definition}
+Any two equivalence classes are either equal or disjoint, so an equivalence relation chops $X$ up into pairwise disjoint pieces.
+
+\begin{example}
+On $\mathbb{Z}$, say that $m \sim n$ if $m - n$ is divisible by 2. Then there are two equivalence classes: $[0]$, the even numbers, and $[1]$, the odd numbers. On the other hand, $\leq$ is not an equivalence relation on $\mathbb{Z}$, because $1 \leq 2$ but $2 \not\leq 1$.
+\end{example}
+Later on, we will say two functions are equivalent if they are equal except on a set of measure zero (whatever that means for now). 
+
+\chapter{Calculus}
+\section{Points, Sequences, and Limits}
+A \textbf{\textit{point}} $x \in \mathbb{R}^n$ is an $n$-tuple of real numbers: $$x = (x^1, \dots, x^n).$$ You may be used to indices being written "downstairs" like $x = (x_1, \dots, x_n)$. We instead write them upstairs. You may not like it, but in this course we will be dealing with some concepts in differential geometry, and this notation is standard for this subject. You will see that it compactifies expressions involving many summations that would be too laborious to write out (and take up too much space).
+
+\begin{definition}[Euclidean distance]
+  If $x \in \mathbb{R}^n$, its \textbf{\textit{Euclidean norm}} is $$\|x\| = \sqrt{(x^1)^2 + (x^2)^2 + \cdots + (x^n)^2}.$$ If $y \in \mathbb{R}^n$ is another point, the \textbf{Euclidean distance} from $x$ to $y$ is $$\|x - y\| = \sqrt{(x^1 - y^1)^2 + \cdots + (x^n - y^n)^2}.$$
+\end{definition} 
+\begin{definition}
+  An \textbf{\textit{open ball}} about a point $x \in \mathbb{R}^n$ of a particular radius $r > 0$ is the set of points less than $r$-Euclidean distance away from $x$: $$B(x, r) = \{y \in \mathbb{R}^n : \|x - y\| < r\}.$$
+  
+\end{definition}
+
+\begin{example}
+If $x = (3, 4) \in \mathbb{R}^2$, then $\|x\| = \sqrt{3^2 + 4^2} = 5$. In $\mathbb{R}$, the norm is just the absolute value, and the open ball is an interval: $B(x, r) = (x - r, x + r)$. In $\mathbb{R}^2$, $B(0, 1)$ is the unit disk without the circle around its edge.
+\end{example}
+
+\begin{theorem}[Triangle Inequality]
+If $x, y, z \in \mathbb{R}^n$, then $$\|x + y\| \leq \|x\| + \|y\| \qquad \text{and} \qquad \|x - z\| \leq \|x - y\| + \|y - z\|.$$ 
+\end{theorem}
+\noindent (Read the second one as: stopping at $y$ on your way from $x$ to $z$ can't make the trip any shorter). You will use this inequality more than any other one.
+
+A \textbf{sequence} $(x_n)_{n \in \mathbb{N}}$ of points in $\mathbb{R}^n$ is simply a countable subset, enumerated by the \textit{index} $n$. The order matters, and points are allowed to repeat. For example, $1, 1, 1, \dots$ is a perfectly good sequence. 
+\begin{definition}
+  A sequence $(x_n)$ converges to a point $x^\ast \in \mathbb{R}^n$ (called its \textit{limit}) if for any $\varepsilon > 0$ there exists $N \in \mathbb{N}$ such that, for $n > N$, one has $\|x_n - x^\ast\| < \varepsilon$. We write $x^\ast = \lim_{n \to \infty} x_n$. 
+  
+  
+  Equivalently, $x^\ast = \lim_{n \to \infty} x_n$ if for all $r > 0$, there exists $N \in \mathbb{N}$ such that for $n > N$, $x_n \in B(x^\ast, r)$. 
+\end{definition}
+\noindent It helps to have a picture of what this rather formal definition means. At some point I will have Claude make a picture and put it below. 
+
+\begin{example} ~
+  \begin{itemize}
+    \item Let $x_n = 1/n$. Then $\lim_{n \to \infty} x_n = 0$. To check this using the definition, let $\varepsilon > 0$ and pick $N \in \mathbb{N}$ with $N > 1/\varepsilon$. If $n > N$, then $$|x_n - 0| = \frac{1}{n} < \frac{1}{N} < \varepsilon.$$ So if somebody hands you $\varepsilon = 0.01$, you can hand them back $N = 101$.
+    \item Let $x_n = (-1)^n$, i.e., $-1, 1, -1, 1, \dots$. This does not converge to anything. If it had a limit $x^\ast$, then using $\varepsilon = 1$ we would have for large $n$ that $$2 = |x_n - x_{n+1}| \leq |x_n - x^\ast| + |x^\ast - x_{n+1}| < 1 + 1 = 2,$$ which is nonsense. 
+    \item In $\mathbb{R}^n$, a sequence converges if and only if each of its coordinates converges. E.g., in $\mathbb{R}^2$, $\left(\frac{1}{n}, 1 + \frac{1}{n^2}\right) \to (0, 1)$.
+  \end{itemize}
+\end{example}
+
+\begin{theorem}[Limit Rules]
+Suppose $(x_n)$ and $(y_n)$ are sequences in $\mathbb{R}$ with $x_n \to x$ and $y_n \to y$. Then
+  \begin{itemize}
+    \item $x_n + y_n \to x + y$ and $x_n y_n \to xy$;
+    \item if $y \neq 0$, then $x_n / y_n \to x/y$;
+    \item if $x_n \leq y_n$ for all $n$, then $x \leq y$.
+  \end{itemize}
+\end{theorem}
+\noindent The last one is not true with $<$ in place of $\leq$. For example, $0 < 1/n$ for all $n$, but in the limit we get $0 = 0$. 
+
+\begin{definition}
+A \textbf{\textit{subsequence}} of $(x_n)$ is a sequence $(x_{n_k})_{k \in \mathbb{N}}$ where $n_1 < n_2 < n_3 < \cdots$. (I.e., cross out some of the terms, keep infinitely many, and don't change the order).
+\end{definition}
+\begin{example}
+The sequence $x_n = (-1)^n$ doesn't converge, but the subsequence $x_{2k} = 1$ does. If $(x_n)$ does converge to $x^\ast$, then every subsequence also converges to $x^\ast$.
+\end{example}
+
+\begin{definition}
+  A sequence $(x_n)$ is \textbf{\textit{Cauchy}} if for all $\varepsilon > 0$, there exists an $N \in \mathbb{N}$ such that for $n, m > N$, $\|x_n - x_m\| < \varepsilon$.
+\end{definition} 
+
+\begin{theorem}
+  Every Cauchy sequence in $\mathbb{R}^n$ converges to a unique limit. 
+\end{theorem}
+The converse is also true (if a sequence converges, it is Cauchy). The nice thing about this theorem is that you can show a sequence converges without knowing what the limit is. We say that $\mathbb{R}^n$ is \textbf{\textit{complete}}. 
+
+\begin{example}
+$\mathbb{Q}$ is not complete. The sequence $1, 1.4, 1.41, 1.414, \dots$ of decimal approximations to $\sqrt{2}$ is a Cauchy sequence of rational numbers, but its limit $\sqrt{2}$ is not rational. 
+\end{example}
+
+\section{Infimum and Supremum}
+\begin{definition}
+  If $(x_n)_{n \in \mathbb{N}}$ is a sequence in $\mathbb{R}^n$, it is \textbf{\textit{bounded}} if $\|x_n\| < M$ for some $M > 0$, and this bound holds for all $n \in \mathbb{N}$. 
+\end{definition}
+
+\begin{definition}
+  If $(x_n)_{n \in \mathbb{N}}$ is a sequence in $\mathbb{R}$, its \textbf{\textit{supremum}} or its \textbf{\textit{least upper bound}}, if it exists, is the distinguished number $S = \sup_{n \in \mathbb{N}} x_n$ such that $x_n \leq S$ for all $n \in \mathbb{N}$ and, for any other number $T$ such that $x_n \leq T$ for all $n \in \mathbb{N}$, we necessarily have that $S \leq T$ (i.e., $S$ is the least among all upper bounds of the sequence).
+  
+  
+  Similarly, the \textbf{\textit{infimum}} of $(x_n)_{n \in \mathbb{N}}$ is the distinguished number $F = \inf_{n \in \mathbb{N}} x_n$ such that $F$ is the greatest among all lower bounds of the sequence. 
+\end{definition}
+We define $\sup A$ and $\inf A$ for a set $A \subseteq \mathbb{R}$ the same way. 
+
+\begin{example} ~
+  \begin{itemize}
+    \item If $x_n = 1/n$, then $\sup_{n \in \mathbb{N}} x_n = 1$ (which is $x_1$) and $\inf_{n \in \mathbb{N}} x_n = 0$. Notice that no term of the sequence is equal to 0. The infimum doesn't have to be attained, and this is how it is different from a minimum.
+    \item If $A = (0, 1)$, then $\sup A = 1$ and $\inf A = 0$, and neither of them is in $A$. If $A = [0, 1]$ we get the same supremum and infimum, but now they are both in $A$.
+  \end{itemize}
+\end{example}
+A useful way to think about it: $S = \sup A$ means that $S$ is an upper bound, and if you go down by any $\varepsilon > 0$, there is some $a \in A$ with $a > S - \varepsilon$.
+
+\begin{theorem}
+Every nonempty subset of $\mathbb{R}$ which is bounded above has a supremum in $\mathbb{R}$. Every nonempty subset of $\mathbb{R}$ which is bounded below has an infimum in $\mathbb{R}$.
+\end{theorem}
+\noindent This is again false for $\mathbb{Q}$. The set $\{q \in \mathbb{Q} : q^2 < 2\}$ is bounded above by 2, but its supremum is $\sqrt{2}$. 
+
+If $A$ is not bounded above, we write $\sup A = \infty$, and if it is not bounded below, we write $\inf A = -\infty$. For this it is convenient to use the \textbf{\textit{extended real numbers}} $[-\infty, \infty] = \mathbb{R} \cup \{-\infty, \infty\}$. The arithmetic is what you would expect, e.g., $x + \infty = \infty$ if $x \in \mathbb{R}$, and $x \cdot \infty = \infty$ if $x > 0$. In measure theory we also use the convention $0 \cdot \infty = 0$. We never write $\infty - \infty$, since there is no reasonable way to say what it is.
+
+\begin{theorem}[Monotone Sequences]
+If $x_1 \leq x_2 \leq x_3 \leq \cdots$ is an increasing sequence in $\mathbb{R}$ which is bounded above, then it converges and $\lim_{n \to \infty} x_n = \sup_{n \in \mathbb{N}} x_n$. Similarly, a decreasing sequence which is bounded below converges to its infimum.
+\end{theorem}
+\noindent If an increasing sequence is not bounded above, then it goes to $\infty$. So in $[-\infty, \infty]$, increasing and decreasing sequences always have a limit.
+\begin{example}
+$x_n = 1 - 1/n$ is increasing and bounded above by 1. Its supremum is 1, and so is its limit.
+\end{example}
+
+\begin{theorem}[Bolzano-Weierstrass]
+Every bounded sequence in $\mathbb{R}^n$ has a convergent subsequence.
+\end{theorem}
+
+Not every sequence has a limit, but there are two things that always exist, and they tell you about what the sequence does in the long run.
+
+\begin{definition}
+  \textbf{Limit inferior}: $\lim_{n \to \infty} (\inf_{m \geq n} x_m)$. 
+  \textbf{Limit superior}: $\lim_{n \to \infty} (\sup_{m \geq n} x_m)$. 
+\end{definition}
+We write these as $\liminf_{n \to \infty} x_n$ and $\limsup_{n \to \infty} x_n$. To see why they always exist (possibly being $\pm \infty$), notice that $\sup_{m \geq n} x_m$ can only go down as $n$ gets bigger, because we are taking the supremum over fewer terms. So it is a decreasing sequence, and these always have a limit. Similarly, $\inf_{m \geq n} x_m$ is increasing.
+
+\begin{example} ~
+  \begin{itemize}
+    \item If $x_n = (-1)^n$, then $\sup_{m \geq n} x_m = 1$ and $\inf_{m \geq n} x_m = -1$ for every $n$. So $$\limsup_{n \to \infty} x_n = 1, \qquad \liminf_{n \to \infty} x_n = -1.$$
+    \item If $x_n = (-1)^n (1 + 1/n)$, the sequence is $-2, \frac{3}{2}, -\frac{4}{3}, \frac{5}{4}, \dots$. The supremum is $3/2$, but the limit superior is 1, since the limit superior doesn't care about what happens at the beginning of the sequence. 
+  \end{itemize}
+\end{example}
+
+\begin{theorem}
+For any sequence $(x_n)$ in $\mathbb{R}$, $\liminf_{n \to \infty} x_n \leq \limsup_{n \to \infty} x_n$. They are equal if and only if $\lim_{n \to \infty} x_n$ exists in $[-\infty, \infty]$, and then all three are the same.
+\end{theorem}
+\noindent A lot of proofs go like this: you show $\limsup_{n \to \infty} x_n \leq L \leq \liminf_{n \to \infty} x_n$, and then you are done, because this forces the limit to exist and be equal to $L$.
+
+\section{Series}
+\begin{definition}
+If $(a_n)$ is a sequence in $\mathbb{R}$, the \textbf{\textit{series}} $\sum_{n=1}^\infty a_n$ is the limit of the \textbf{\textit{partial sums}} $s_N = a_1 + a_2 + \cdots + a_N$, if it exists: $$\sum_{n=1}^\infty a_n = \lim_{N \to \infty} \sum_{n=1}^N a_n.$$ If $\sum_{n=1}^\infty |a_n| < \infty$, we say that the series \textbf{\textit{converges absolutely}}.
+\end{definition}
+
+\begin{example} ~
+  \begin{itemize}
+    \item $\sum_{n=1}^\infty \frac{1}{2^n} = \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots = 1$. The partial sums are $s_N = 1 - \frac{1}{2^N}$.
+    \item In particular, for any $\varepsilon > 0$ we have $\sum_{n=1}^\infty \frac{\varepsilon}{2^n} = \varepsilon$. Remember this one. If you have countably many sets and you are allowed a total error of $\varepsilon$, then you give the $n$th set an error of $\varepsilon / 2^n$.
+    \item $\sum_{n=1}^\infty \frac{1}{n} = \infty$, even though $1/n \to 0$. 
+  \end{itemize}
+\end{example}
+
+If $a_n \geq 0$ for all $n$, the partial sums are increasing, so the series always makes sense as an element of $[0, \infty]$. You can also add up the terms in any order you like and get the same answer. The same goes for double sums:
+\begin{theorem}
+If $a_{ij} \geq 0$ for all $i, j \in \mathbb{N}$, then $$\sum_{i=1}^\infty \sum_{j=1}^\infty a_{ij} = \sum_{j=1}^\infty \sum_{i=1}^\infty a_{ij}.$$
+\end{theorem}
+\begin{example}
+You really do need a condition like $a_{ij} \geq 0$. Put 1s on the diagonal of an infinite grid, $-1$s right next to them, and 0s everywhere else: $$\begin{matrix} 1 & -1 & 0 & 0 & \cdots \\ 0 & 1 & -1 & 0 & \cdots \\ 0 & 0 & 1 & -1 & \cdots \\ \vdots & \vdots & \vdots & \vdots & \ddots \end{matrix}$$ Every row adds up to 0, so if you sum the rows first you get 0. But the first column adds up to 1 and all of the other columns add up to 0, so if you sum the columns first you get 1.
+\end{example}
+
+\section{Open, Closed, and Compact Sets}
+\begin{definition}
+A set $U \subseteq \mathbb{R}^n$ is \textbf{\textit{open}} if for every $x \in U$ there is some $r > 0$ such that $B(x, r) \subseteq U$. (I.e., at any point in $U$ you have a little bit of room to move around without leaving $U$). A set $C \subseteq \mathbb{R}^n$ is \textbf{\textit{closed}} if its complement $C^c$ is open. 
+\end{definition}
+
+\begin{example} ~
+  \begin{itemize}
+    \item $(0, 1)$ is open in $\mathbb{R}$. If $x \in (0, 1)$, take $r$ to be the smaller of $x$ and $1 - x$.
+    \item $[0, 1]$ is closed, since $[0, 1]^c = (-\infty, 0) \cup (1, \infty)$ is open. It is not open, because any ball around 0 contains negative numbers.
+    \item $[0, 1)$ is neither open nor closed. Sets are not doors.
+    \item $\emptyset$ and $\mathbb{R}^n$ are both open and closed. 
+  \end{itemize}
+\end{example}
+
+\begin{theorem}
+The union of any collection of open sets is open, and the intersection of \textit{finitely many} open sets is open. The intersection of any collection of closed sets is closed, and the union of \textit{finitely many} closed sets is closed.
+\end{theorem}
+\noindent Example \ref{ex:intervals} shows why we need to say finitely many: the sets $(-1/n, 1/n)$ are open but their intersection $\{0\}$ is not, and the sets $[0, 1 - 1/n]$ are closed but their union $[0, 1)$ is not. The two halves of the theorem are really the same statement by De Morgan's laws.
+
+Closed sets can also be described using sequences, which is usually easier to work with.
+\begin{theorem}
+$C \subseteq \mathbb{R}^n$ is closed if and only if whenever $(x_n)$ is a sequence in $C$ which converges to some $x^\ast \in \mathbb{R}^n$, we have $x^\ast \in C$.
+\end{theorem}
+\begin{example}
+$(0, 1]$ is not closed, because the sequence $1/n$ is in $(0, 1]$ but its limit 0 is not.
+\end{example}
+
+\begin{definition}
+Let $A \subseteq \mathbb{R}^n$. The \textbf{\textit{interior}} $A^\circ$ is the biggest open set contained in $A$, the \textbf{\textit{closure}} $\overline{A}$ is the smallest closed set containing $A$, and the \textbf{\textit{boundary}} is $\partial A = \overline{A} \backslash A^\circ$. We say that $A$ is \textbf{\textit{dense}} in $\mathbb{R}^n$ if $\overline{A} = \mathbb{R}^n$.
+\end{definition}
+\begin{example}
+If $A = [0, 1)$, then $A^\circ = (0, 1)$, $\overline{A} = [0, 1]$, and $\partial A = \{0, 1\}$. The rational numbers $\mathbb{Q}$ are dense in $\mathbb{R}$, since every real number is a limit of rational numbers (cut off its decimal expansion).
+\end{example}
+
+\begin{definition}
+A set $K \subseteq \mathbb{R}^n$ is \textbf{\textit{compact}} if every sequence in $K$ has a subsequence which converges to a point in $K$.
+\end{definition}
+\begin{theorem}[Heine-Borel]
+$K \subseteq \mathbb{R}^n$ is compact if and only if it is closed and bounded.
+\end{theorem}
+\begin{example} ~
+  \begin{itemize}
+    \item $[0, 1]$ is compact, and so is any finite set.
+    \item $(0, 1]$ is not compact, because it is not closed. The sequence $1/n$ wants to converge to 0, which is missing.
+    \item $[0, \infty)$ is closed but not bounded, so it is not compact. The sequence $1, 2, 3, \dots$ runs off to infinity and so does every subsequence of it.
+  \end{itemize}
+\end{example}
+\noindent You may have seen compactness defined with open covers: $K$ is compact if whenever $K \subseteq \bigcup_{\alpha \in I} U_\alpha$ with every $U_\alpha$ open, you only need finitely many of the $U_\alpha$ to cover $K$. In $\mathbb{R}^n$ this is the same thing.
+
+\section{Continuous Functions}
+\begin{definition}
+A function $f : \mathbb{R}^n \to \mathbb{R}^m$ is \textbf{\textit{continuous at}} $x$ if for any $\varepsilon > 0$ there exists $\delta > 0$ such that $$\|x - y\| < \delta \implies \|f(x) - f(y)\| < \varepsilon.$$ If $f$ is continuous at every $x$, we just say that $f$ is \textbf{\textit{continuous}}. If $f$ is only defined on a subset $A \subseteq \mathbb{R}^n$, we use the same definition but only look at $y \in A$.
+\end{definition}
+
+\begin{theorem}
+Let $f : \mathbb{R}^n \to \mathbb{R}^m$. The following are equivalent:
+  \begin{itemize}
+    \item $f$ is continuous;
+    \item if $x_n \to x$, then $f(x_n) \to f(x)$;
+    \item if $U \subseteq \mathbb{R}^m$ is open, then $f^{-1}[U]$ is open.
+  \end{itemize}
+\end{theorem}
+\noindent The last one is worth staring at, since it doesn't mention $\varepsilon$, $\delta$, or distances at all. When we get to measurable functions, the definition will look almost the same, with "open" replaced by "measurable".
+
+\begin{example}
+Polynomials, $e^x$, $\sin x$, $\cos x$ and $|x|$ are all continuous on $\mathbb{R}$. The function $f = \mathbf{1}_{[0, \infty)}$ is not continuous at 0. Using sequences, $-1/n \to 0$, but $f(-1/n) = 0$ for all $n$, and $f(0) = 1$. Using open sets, $(1/2, 3/2)$ is open, but $f^{-1}[(1/2, 3/2)] = [0, \infty)$ is not.
+\end{example}
+
+\begin{theorem}[Extreme Value Theorem]
+If $K \subseteq \mathbb{R}^n$ is compact and nonempty, and $f : K \to \mathbb{R}$ is continuous, then $f$ has a maximum and a minimum on $K$. 
+\end{theorem}
+\begin{example}
+Compactness matters. The function $f(x) = x$ on $(0, 1)$ has no maximum and no minimum. It gets as close to 1 as you want, but never gets there. On $[0, 1]$ it has a minimum at 0 and a maximum at 1.
+\end{example}
+
+\begin{definition}
+Let $f : A \to \mathbb{R}^m$ with $A \subseteq \mathbb{R}^n$.
+  \begin{itemize}
+    \item $f$ is \textbf{\textit{uniformly continuous}} if for any $\varepsilon > 0$ there exists $\delta > 0$ such that for \textit{all} $x, y \in A$ with $\|x - y\| < \delta$, we have $\|f(x) - f(y)\| < \varepsilon$. (I.e., the same $\delta$ works everywhere).
+    \item $f$ is \textbf{\textit{Lipschitz}} if there is a number $L \geq 0$ such that $\|f(x) - f(y)\| \leq L \|x - y\|$ for all $x, y \in A$. We also say that $f$ is $L$-Lipschitz.
+  \end{itemize}
+\end{definition}
+\noindent Lipschitz functions are uniformly continuous (take $\delta = \varepsilon / L$ if $L > 0$), and uniformly continuous functions are continuous. If $K$ is compact, then any continuous function on $K$ is automatically uniformly continuous.
+
+\begin{example} ~
+  \begin{itemize}
+    \item $f(x) = 3x$ is 3-Lipschitz, and $f(x) = |x|$ is 1-Lipschitz.
+    \item $f(x) = x^2$ is continuous on $\mathbb{R}$ but not uniformly continuous. The graph gets steeper and steeper, so you need a smaller and smaller $\delta$ the further out you go. On $[0, 1]$ it is 2-Lipschitz.
+  \end{itemize}
+\end{example}
+
+We need one more notion, which you might not have seen in a calculus class. 
+\begin{definition}
+A function $f : \mathbb{R}^n \to (-\infty, \infty]$ is \textbf{\textit{lower semicontinuous}} if whenever $x_n \to x$, we have $$f(x) \leq \liminf_{n \to \infty} f(x_n).$$ (Read: when you take a limit, $f$ is allowed to jump down but not up).
+\end{definition}
+\begin{example}
+$\mathbf{1}_{(0, \infty)}$ is lower semicontinuous. The only place to worry about is $x = 0$, where the value is 0, and 0 is less than or equal to anything that the $\liminf$ could be. But $\mathbf{1}_{[0, \infty)}$ is not lower semicontinuous, since it is equal to 1 at $x = 0$ and $\mathbf{1}_{[0, \infty)}(-1/n) = 0$ for all $n$.
+\end{example}
+\begin{theorem}
+If $K \subseteq \mathbb{R}^n$ is compact and nonempty, and $f$ is lower semicontinuous, then $f$ has a minimum on $K$.
+\end{theorem}
+\begin{proof}
+Let $m = \inf_{x \in K} f(x)$, and pick $x_n \in K$ with $f(x_n) \to m$. Since $K$ is compact, there is a subsequence $x_{n_k} \to x^\ast \in K$. Then $f(x^\ast) \leq \liminf_{k \to \infty} f(x_{n_k}) = m$. But $m$ is the infimum, so $f(x^\ast) \geq m$ too. Hence $f(x^\ast) = m$. 
+\end{proof}
+\noindent Learn this proof. Optimal transport is about minimizing a cost, and we will show that the minimum exists using the same argument (with something much bigger than $\mathbb{R}^n$ in place of $\mathbb{R}^n$).
+
+\section{Sequences of Functions}
+\begin{definition}
+Let $f_1, f_2, f_3, \dots$ and $f$ be functions from $A$ to $\mathbb{R}$.
+  \begin{itemize}
+    \item $f_n \to f$ \textbf{\textit{pointwise}} if for every $x \in A$, $\lim_{n \to \infty} f_n(x) = f(x)$.
+    \item $f_n \to f$ \textbf{\textit{uniformly}} if $\lim_{n \to \infty} \left(\sup_{x \in A} |f_n(x) - f(x)|\right) = 0$.
+  \end{itemize}
+\end{definition}
+\noindent If $f_n \to f$ uniformly, then $f_n \to f$ pointwise. The converse is not true.
+
+\begin{example}
+Let $f_n(x) = x^n$ on $[0, 1]$. If $0 \leq x < 1$, then $x^n \to 0$, and if $x = 1$, then $x^n = 1$ for all $n$. So $f_n \to f$ pointwise, where $f = \mathbf{1}_{\{1\}}$. The convergence is not uniform, because $\sup_{x \in [0, 1]} |f_n(x) - f(x)| = 1$ for every $n$ (take $x$ very close to 1). On the smaller interval $[0, 1/2]$ the convergence is uniform, since the supremum there is $1/2^n$.
+\end{example}
+Notice that every $f_n$ in this example is continuous but the limit $f$ is not. This can't happen with uniform convergence:
+\begin{theorem}
+If every $f_n$ is continuous and $f_n \to f$ uniformly, then $f$ is continuous.
+\end{theorem}
+
+\section{Derivatives}
+\begin{definition}
+Let $f : \mathbb{R}^n \to \mathbb{R}$. The \textbf{\textit{partial derivative}} of $f$ in the $i$th coordinate is what you get by taking the derivative in $x^i$ and treating the other coordinates as constants: $$\frac{\partial f}{\partial x^i}(x) = \lim_{h \to 0} \frac{f(x^1, \dots, x^i + h, \dots, x^n) - f(x^1, \dots, x^n)}{h}.$$ The \textbf{\textit{gradient}} of $f$ is the vector of all its partial derivatives: $$\nabla f(x) = \left(\frac{\partial f}{\partial x^1}(x), \dots, \frac{\partial f}{\partial x^n}(x)\right).$$ If all of the partial derivatives exist and are continuous, we say that $f$ is $C^1$. 
+\end{definition}
+\begin{example}
+Let $f(x^1, x^2) = (x^1)^2 + 3 x^1 x^2$. Then $\nabla f(x) = (2x^1 + 3x^2, 3x^1)$. (Watch out: $(x^1)^2$ is the first coordinate squared. This is the price we pay for writing indices upstairs). 
+\end{example}
+
+\begin{definition}
+If $F : \mathbb{R}^n \to \mathbb{R}^m$, we can write $F = (F^1, \dots, F^m)$. The \textbf{\textit{Jacobian matrix}} $DF(x)$ is the $m \times n$ matrix whose entry in row $i$ and column $j$ is $\frac{\partial F^i}{\partial x^j}(x)$. 
+\end{definition}
+\noindent If $F$ is $C^1$, then $DF(x)$ is the best linear approximation of $F$ near $x$. I.e., $F(x + h) \approx F(x) + DF(x) h$ when $h$ is small. The chain rule says $D(G \circ F)(x) = DG(F(x)) DF(x)$, where the right hand side is matrix multiplication.
+
+\begin{example}
+Polar coordinates are given by $F(r, \theta) = (r \cos \theta, r \sin \theta)$. Then $$DF(r, \theta) = \begin{pmatrix} \cos \theta & - r \sin \theta \\ \sin \theta & r \cos \theta \end{pmatrix}, \qquad \det DF(r, \theta) = r \cos^2 \theta + r \sin^2 \theta = r.$$
+\end{example}
+
+\section{The Riemann Integral}
+Let $f : [a, b] \to \mathbb{R}$ be bounded. Chop up $[a, b]$ using points $a = t_0 < t_1 < \cdots < t_k = b$ (this is called a \textbf{\textit{partition}} $P$), and approximate the area under the graph of $f$ by rectangles, from below and from above: $$L(f, P) = \sum_{i=1}^k \left(\inf_{[t_{i-1}, t_i]} f\right)(t_i - t_{i-1}), \qquad U(f, P) = \sum_{i=1}^k \left(\sup_{[t_{i-1}, t_i]} f\right)(t_i - t_{i-1}).$$
+
+\begin{definition}
+$f$ is \textbf{\textit{Riemann integrable}} if $\sup_P L(f, P) = \inf_P U(f, P)$. This number is called the \textbf{\textit{Riemann integral}} of $f$, and is denoted $\int_a^b f(x) \, dx$.
+\end{definition}
+
+\begin{example}
+Let $f(x) = x$ on $[0, 1]$, and let $P$ be the partition into $k$ pieces of length $1/k$. On the $i$th piece, the infimum of $f$ is $(i-1)/k$ and the supremum is $i/k$. So $$L(f, P) = \sum_{i=1}^k \frac{i-1}{k} \cdot \frac{1}{k} = \frac{k-1}{2k}, \qquad U(f, P) = \sum_{i=1}^k \frac{i}{k} \cdot \frac{1}{k} = \frac{k+1}{2k}.$$ Both of these go to $1/2$ as $k \to \infty$, so $\int_0^1 x \, dx = 1/2$, which is the area of the triangle.
+\end{example}
+
+\begin{theorem}
+Every continuous function $f : [a, b] \to \mathbb{R}$ is Riemann integrable. 
+\end{theorem}
+\begin{theorem}[Fundamental Theorem of Calculus]
+If $F : [a, b] \to \mathbb{R}$ is $C^1$, then $\int_a^b F'(x) \, dx = F(b) - F(a)$.
+\end{theorem}
+
+In more than one dimension, the integral is defined the same way with boxes instead of intervals. We will need the change of variables formula: 
+\begin{theorem}[Change of Variables]
+Let $U, V \subseteq \mathbb{R}^n$ be open, and let $F : U \to V$ be a $C^1$ bijection whose inverse is also $C^1$. If $g : V \to \mathbb{R}$ is continuous, and is zero outside of a compact subset of $V$, then $$\int_V g(y) \, dy = \int_U g(F(x)) \, |\det DF(x)| \, dx.$$
+\end{theorem}
+\noindent The number $|\det DF(x)|$ tells you how much $F$ stretches volume near $x$. The theorem is true for a lot more functions $g$ than this, but we need better integrals to say which ones. 
+
+\begin{example} ~
+  \begin{itemize}
+    \item Let $F(x) = 2x$, which maps $(0, 1)$ to $(0, 2)$. Then $\int_0^2 g(y) \, dy = \int_0^1 g(2x) \cdot 2 \, dx$. This is just $u$-substitution.
+    \item For polar coordinates, $|\det DF| = r$, which is where the $r$ in $r \, dr \, d\theta$ comes from. The area of the unit disk is $\int_0^{2\pi} \int_0^1 r \, dr \, d\theta = 2\pi \cdot \frac{1}{2} = \pi$. 
+  \end{itemize}
+\end{example}
+
+\subsection*{What goes wrong}
+The Riemann integral is fine for continuous functions, but it has some problems.
+
+\begin{example}\label{ex:dirichlet}
+Let $f = \mathbf{1}_{\mathbb{Q}}$ on $[0, 1]$, so $f(x) = 1$ if $x$ is rational and $f(x) = 0$ if $x$ is irrational. Any interval contains both rational and irrational numbers, so for every partition $P$ we have $L(f, P) = 0$ and $U(f, P) = 1$. So $f$ is not Riemann integrable. But $\mathbb{Q}$ is countable and $\mathbb{R}$ is not, so $f$ is equal to 0 at almost all points, and the integral really ought to be 0.
+\end{example}
+
+\begin{example}
+It gets worse. List the rational numbers in $[0, 1]$ as $q_1, q_2, q_3, \dots$ (we can do this because they are countable), and let $f_n = \mathbf{1}_{\{q_1, \dots, q_n\}}$. Each $f_n$ is zero except at $n$ points, so it is Riemann integrable and $\int_0^1 f_n(x) \, dx = 0$. But $f_n \to \mathbf{1}_{\mathbb{Q}}$ pointwise, and we just saw that this is not Riemann integrable. So a pointwise limit of Riemann integrable functions doesn't have to be Riemann integrable, even when the functions are all between 0 and 1.
+\end{example}
+
+\begin{example}
+Even if the limit is integrable, you can't always swap the limit with the integral. Let $f_n = n \mathbf{1}_{(0, 1/n)}$ on $[0, 1]$. This is a rectangle with height $n$ and width $1/n$, so $\int_0^1 f_n(x) \, dx = 1$ for all $n$. But $f_n(x) \to 0$ for every $x$ (once $1/n \leq x$, we have $f_n(x) = 0$). Therefore $$\lim_{n \to \infty} \int_0^1 f_n(x) \, dx = 1 \neq 0 = \int_0^1 \lim_{n \to \infty} f_n(x) \, dx.$$ 
+\end{example}
+
+The Lebesgue integral takes care of the first two examples. It can't fix the last one (nothing can, the two sides are just different numbers), but it comes with good theorems that tell you when you are allowed to swap. To define it, we need a way to say how big a set like $\mathbb{Q} \cap [0, 1]$ is, and this is what measures are for.
+
+\chapter{Measures}
+\end{document}
